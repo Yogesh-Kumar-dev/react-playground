@@ -61,6 +61,20 @@ const routes = [
                 path: '/tree-view',
                 lazy: () => import('@/features/tree-view').then((m) => ({ Component: m.default })),
             },
+            {
+                path: '/invoice-pdf',
+                lazy: () => import('@/features/invoice-pdf').then((m) => ({ Component: m.default })),
+            },
+            {
+                path: '/invoice-pdf/:templateKey',
+                lazy: async () => {
+                    const [{ default: Component }, { templateLoader }] = await Promise.all([
+                        import('@/features/invoice-pdf/editor'),
+                        import('@/features/invoice-pdf/loader'),
+                    ])
+                    return { Component, loader: templateLoader }
+                },
+            },
         ],
     },
 ]
